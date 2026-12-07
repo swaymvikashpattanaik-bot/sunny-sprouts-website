@@ -1,0 +1,141 @@
+{
+  "_readme": "Content for the three workshop landing pages. Keys match the workshop slug in workshops.json.",
+  "social-development-workshop": {
+    "code": "PD01",
+    "seoTitle": "Social Development Workshop for Preschool Teachers | Sunny Sprouts",
+    "metaDesc": "A practical 60–90 minute workshop helping early childhood educators support social skills, peer play and friendships in children aged 3–6. Online or in person.",
+    "keyword": "social development workshop for preschool teachers",
+    "eyebrow": "PD01 · Child development & relationships",
+    "h1": "Help every child find their place in play.",
+    "sub": "A practical workshop on children’s social development for preschool educators. Learn how social competence grows between ages 3 and 6, and the everyday moves that help children join in, take turns and build friendships.",
+    "float": ["Social competence is learned", "Children aren’t born knowing how to join a game. Educators can teach it, one moment at a time."],
+    "photo": "Educator kneeling beside two children during block play",
+    "whyTitle": "Sound familiar?",
+    "whyIntro": "Social skills sit underneath almost everything that happens in a preschool day. When they’re still developing, it shows up in moments every educator recognises:",
+    "moments": [
+      "A child hovers at the edge of the block corner every day, watching but never joining in.",
+      "Two friends close ranks: “You can’t play with us.” A third child walks away in tears.",
+      "Group time turns into a daily negotiation about who sits next to whom."
+    ],
+    "outcomes": [
+      "Describe how social competence develops across ages 3–6, and why every child’s pathway looks different.",
+      "Recognise stages of play participation and spot the children who need support to join in.",
+      "Use facilitation strategies such as modelling, narrating and coaching a play entry, without taking over the play.",
+      "Set up environments and routines that create natural opportunities for cooperation.",
+      "Plan small, observable next steps for individual children and share them with families."
+    ],
+    "shifts": [
+      ["Telling children to “share” and “play nicely”.", "Coaching specific skills: how to ask to join, offer a trade and take turns."],
+      ["Separating children as soon as conflict starts.", "Staying close and guiding them towards a fair solution together."],
+      ["Hoping quiet children will join in on their own.", "Using a child’s interests as a bridge into play with peers."]
+    ],
+    "flow": [
+      ["0–10", "Welcome and a real classroom moment", "We start with a short scenario and what educators already notice in their own rooms."],
+      ["10–30", "How social competence grows from 3 to 6", "Key ideas on peer play, perspective-taking and friendship, kept practical."],
+      ["30–50", "Observing play together", "Case studies help educators read what is really happening between children."],
+      ["50–70", "Practice: facilitation strategies", "Short role-plays of narrating, modelling and coaching a play entry."],
+      ["70–85", "Environment and routines check", "A quick audit of where your room already invites cooperation."],
+      ["85–90", "Take-home plan", "Each educator leaves with one strategy to try next week."]
+    ],
+    "frameworks": {
+      "in": ["India · NCF-FS", ["Supports the socio-emotional and ethical development domain, especially children building positive relationships with peers and adults.", "Fits NCF-FS’s emphasis on play-based learning and the teacher’s role in guiding interaction."]],
+      "au": ["Australia · EYLF V2.0 & VEYLDF", ["Connects to Outcome 1 (children have a strong sense of identity) and Outcome 2 (children are connected with and contribute to their world).", "Builds on the principle of secure, respectful and reciprocal relationships."]],
+      "uk": ["UK · EYFS (England)", ["Supports Personal, Social and Emotional Development, particularly the Building Relationships early learning goal.", "Encourages the adult role in modelling and supporting cooperative play."]],
+      "us": ["US · DAP & Head Start ELOF", ["Aligns with NAEYC’s Developmentally Appropriate Practice principles on relationships and play.", "Relates to the ELOF Social and Emotional Development domain, including Relationships with Other Children."]]
+    },
+    "faqExtra": ["Is this suitable for children with additional needs?", "Yes. Social development looks different for every child. We include strategies that are inclusive and neurodiversity-affirming, and we can go deeper with PD10 if your team needs it."],
+    "pairs": ["PD08", "PD14", "PD16"]
+  },
+  "emotional-regulation-co-regulation-workshop": {
+    "code": "PD02",
+    "seoTitle": "Co-regulation Training for Early Childhood Educators | Sunny Sprouts",
+    "metaDesc": "Help children aged 3–6 through big feelings. A practical emotional regulation and co-regulation workshop for preschool educators. Online or in person.",
+    "keyword": "co-regulation training for early childhood educators",
+    "eyebrow": "PD02 · Child development & relationships",
+    "h1": "Help children through big feelings by staying calm alongside them.",
+    "sub": "A practical co-regulation workshop for early childhood educators. Learn why young children can’t self-regulate on demand, what responsive adults do in the moment, and how emotional literacy grows into self-regulation over time.",
+    "float": ["Connection before correction", "Young children borrow calm from the adults around them. That’s co-regulation, and it can be learned."],
+    "photo": "Educator at child eye level, calmly comforting an upset child",
+    "whyTitle": "Sound familiar?",
+    "whyIntro": "Emotional regulation is still developing in the early years. Without a shared approach, the same patterns repeat every day:",
+    "moments": [
+      "A child melts down at pack-up time, and nothing you say seems to reach them.",
+      "Time-out stops the behaviour today, but it’s back again tomorrow.",
+      "By lunchtime, the educators are feeling as stretched as the children."
+    ],
+    "outcomes": [
+      "Explain the difference between self-regulation and co-regulation, and why it matters for children aged 3–6.",
+      "Recognise early signs of rising stress in children and in yourself.",
+      "Use a simple in-the-moment sequence: notice, steady yourself, connect, name the feeling, then guide.",
+      "Build emotional literacy through everyday language, stories and visual supports.",
+      "Hold safe, respectful boundaries while staying connected to the child."
+    ],
+    "shifts": [
+      ["“Calm down, please.”", "Getting down to the child’s level, softening your voice and staying close until they can."],
+      ["Removing a child to think about their behaviour.", "Reconnecting first, then reflecting together once everyone is calm."],
+      ["Talking about feelings only when something goes wrong.", "Naming feelings throughout the day, so children have the words ready when they need them."]
+    ],
+    "flow": [
+      ["0–10", "Welcome and a real classroom moment", "We start with a familiar scenario: a meltdown at transition time."],
+      ["10–30", "From co-regulation to self-regulation", "What develops when, and what that means for realistic expectations."],
+      ["30–45", "The adult’s nervous system", "Why our own calm is the most powerful tool in the room."],
+      ["45–70", "Practice: the in-the-moment sequence", "Role-plays and scripts educators can use the same day."],
+      ["70–85", "Building emotional literacy all day", "Language, stories, visuals and routines that teach feelings proactively."],
+      ["85–90", "Take-home plan", "Each educator chooses one routine to change next week."]
+    ],
+    "frameworks": {
+      "in": ["India · NCF-FS", ["Supports the socio-emotional and ethical development domain, including children learning to understand and manage their emotions.", "Reflects NCF-FS’s focus on warm, responsive teacher–child interactions."]],
+      "au": ["Australia · EYLF V2.0 & VEYLDF", ["Connects to Outcome 3 (children have a strong sense of wellbeing) and Outcome 1 (identity).", "Builds on secure, respectful and reciprocal relationships and responsive engagement."]],
+      "uk": ["UK · EYFS (England)", ["Supports Personal, Social and Emotional Development, particularly the Self-Regulation early learning goal.", "Strengthens the adult role in helping children manage feelings and behaviour."]],
+      "us": ["US · DAP & Head Start ELOF", ["Aligns with NAEYC’s Developmentally Appropriate Practice principles on responsive relationships.", "Relates to the ELOF Social and Emotional Development domain, including Emotional Functioning."]]
+    },
+    "faqExtra": ["Is this a behaviour management workshop?", "Not in the reward-and-consequence sense. It helps educators understand what drives behaviour and respond in ways that build long-term regulation. For a deeper behaviour focus, pair it with PD12 Positive Behaviour Guidance."],
+    "pairs": ["PD12", "PD11", "PD03"]
+  },
+  "attachment-relational-security-workshop": {
+    "code": "PD03",
+    "seoTitle": "Attachment Training for Early Childhood Educators | Sunny Sprouts",
+    "metaDesc": "Build trust, secure relationships and calmer transitions. An attachment-informed workshop for preschool educators of children aged 3–6. Online or in person.",
+    "keyword": "attachment training for early childhood educators",
+    "eyebrow": "PD03 · Child development & relationships",
+    "h1": "Children learn best when they feel safe with you.",
+    "sub": "An attachment-informed workshop for early childhood educators on building trust, secure relationships and calmer transitions, from the first day of the year to everyday drop-off.",
+    "float": ["A secure base to explore from", "When children trust that an adult is there for them, they’re free to play, try and learn."],
+    "photo": "Educator welcoming a child and parent at morning drop-off",
+    "whyTitle": "Sound familiar?",
+    "whyIntro": "Relationships are the foundation children learn from. When that foundation feels shaky, it shows:",
+    "moments": [
+      "Drop-off: a child clings to their parent, and the whole morning unravels.",
+      "A new child has been with you for weeks but still won’t let an adult comfort them.",
+      "After a staff change, children seem unsettled and nobody is quite sure why."
+    ],
+    "outcomes": [
+      "Explain attachment in practical terms, and the idea of the educator as a “secure base”.",
+      "Recognise how children signal a need for connection, comfort or reassurance.",
+      "Plan settling-in and transition routines that feel predictable for children and families.",
+      "Strengthen relationships through key-person or primary-educator approaches.",
+      "Partner with families during separations, new starts and changes."
+    ],
+    "shifts": [
+      ["Quick goodbyes and distraction at drop-off.", "A predictable goodbye ritual, with a familiar adult ready to receive the child."],
+      ["Treating clinginess as a habit to break.", "Reading it as a signal, and offering connection so the child can explore again."],
+      ["Moving staff between rooms without planning.", "Planned handovers that keep a familiar face for each child."]
+    ],
+    "flow": [
+      ["0–10", "Welcome and a real classroom moment", "We start with a drop-off scenario most teams know well."],
+      ["10–30", "Attachment, in plain language", "Secure base, safe haven and what children are telling us through behaviour."],
+      ["30–50", "Relationships in daily routines", "Small, repeated moments that build trust across the day."],
+      ["50–70", "Practice: transitions and settling in", "Designing goodbye rituals, settling plans and staff handovers."],
+      ["70–85", "Working with families", "Conversations that reassure parents and keep everyone consistent."],
+      ["85–90", "Take-home plan", "Each educator chooses one relationship routine to strengthen."]
+    ],
+    "frameworks": {
+      "in": ["India · NCF-FS", ["Supports the socio-emotional and ethical development domain through warm, secure relationships.", "Reflects NCF-FS’s attention to children’s smooth transition from home to the early learning setting."]],
+      "au": ["Australia · EYLF V2.0 & VEYLDF", ["Builds directly on the principle of secure, respectful and reciprocal relationships.", "Connects to Outcome 1: children feel safe, secure and supported."]],
+      "uk": ["UK · EYFS (England)", ["Supports the EYFS key person approach and Personal, Social and Emotional Development.", "Relates to the Building Relationships early learning goal."]],
+      "us": ["US · DAP & Head Start ELOF", ["Aligns with NAEYC’s Developmentally Appropriate Practice principles on caring, consistent relationships.", "Relates to the ELOF Social and Emotional Development domain, including Relationships with Adults."]]
+    },
+    "faqExtra": ["Is this only relevant at the start of the school year?", "No. Settling in is one part of it, but secure relationships matter every day: after holidays, during staff changes, when a new sibling arrives, or when a child is going through something at home."],
+    "pairs": ["PD02", "PD09", "PD11"]
+  }
+}

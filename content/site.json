@@ -1,0 +1,18 @@
+{
+  "_readme": "Edit these values, then run: python3 build.py. Empty values stay hidden on the site.",
+  "siteUrl": "https://www.sunnysprouts.example",
+  "name": "Sunny Sprouts",
+  "tagline": "Empowering Educators. Nurturing Children.",
+  "email": "",
+  "whatsapp": "",
+  "phone": "",
+  "linkedin": "",
+  "instagram": "",
+  "formEndpoint": "",
+  "metaPixelId": "",
+  "responseTime": "2 working days",
+  "founders": [
+    {"name": "Founder name", "role": "Co-founder & Early Childhood Educator", "photo": "", "bio": "Australian early childhood teaching experience · Graduate Diploma in Early Childhood Education (Victoria University). Biography to be confirmed."},
+    {"name": "Founder name", "role": "Co-founder", "photo": "", "bio": "Biography to be confirmed."}
+  ]
+}

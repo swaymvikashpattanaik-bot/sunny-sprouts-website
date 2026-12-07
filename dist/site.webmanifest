@@ -1,0 +1,14 @@
+{
+ "name": "Sunny Sprouts",
+ "short_name": "Sunny Sprouts",
+ "icons": [
+  {
+   "src": "/assets/img/logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "theme_color": "#23483D",
+ "background_color": "#F8F5EC",
+ "display": "standalone"
+}

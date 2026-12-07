@@ -1,0 +1,39 @@
+{
+  "_readme": "The workshop catalogue. status: featured | soon. Only workshops with a 'slug' get a full landing page (see build.py LANDING).",
+  "categories": [
+    {"id": "development", "name": "Child development and relationships"},
+    {"id": "inclusion", "name": "Inclusion, safety and wellbeing"},
+    {"id": "pedagogy", "name": "Intentional teaching and pedagogy"},
+    {"id": "play", "name": "Learning through play"},
+    {"id": "practice", "name": "Curriculum and professional practice"}
+  ],
+  "pillars": [
+    {"id": "social", "name": "Social development"},
+    {"id": "emotional", "name": "Emotional development and wellbeing"},
+    {"id": "communication", "name": "Communication development"},
+    {"id": "independence", "name": "Independence and child agency"},
+    {"id": "play", "name": "Play skills and children’s interests"}
+  ],
+  "workshops": [
+    {"code": "PD01", "title": "Understanding Children’s Social Development", "short": "Social competence, participation and how educators can facilitate peer interaction.", "category": "development", "pillars": ["social"], "status": "featured", "slug": "social-development-workshop"},
+    {"code": "PD02", "title": "Emotional Intelligence, Emotional Regulation and Co-regulation", "short": "Emotional literacy and the responsive adult support that helps children manage big feelings.", "category": "development", "pillars": ["emotional"], "status": "featured", "slug": "emotional-regulation-co-regulation-workshop"},
+    {"code": "PD03", "title": "Attachment and Relational Security", "short": "Trust, secure relationships and gentle transitions in the early years setting.", "category": "development", "pillars": ["emotional", "social"], "status": "featured", "slug": "attachment-relational-security-workshop"},
+    {"code": "PD04", "title": "Understanding Developmental Characteristics Across Ages 3–6", "short": "Individual developmental pathways and realistic, appropriate expectations.", "category": "development", "pillars": ["social", "emotional", "communication", "independence", "play"], "status": "soon"},
+    {"code": "PD05", "title": "Supporting Language and Communication Development", "short": "Language-rich interactions that welcome every way children communicate.", "category": "development", "pillars": ["communication"], "status": "soon"},
+    {"code": "PD06", "title": "Developing Independence, Child Agency and Confidence", "short": "Choice, autonomy and responsive scaffolding that build confident learners.", "category": "development", "pillars": ["independence"], "status": "soon"},
+    {"code": "PD07", "title": "Understanding Play Development and Extending Children’s Interests", "short": "How play capabilities grow, and how to extend interests with intention.", "category": "development", "pillars": ["play"], "status": "soon"},
+    {"code": "PD08", "title": "Developing Friendships, Empathy and Social Problem-Solving", "short": "Peer relationships, cooperation and fair, child-led conflict resolution.", "category": "development", "pillars": ["social", "emotional"], "status": "soon"},
+    {"code": "PD09", "title": "Child Safety and Safeguarding", "short": "Safe environments and every educator’s safeguarding responsibilities.", "category": "inclusion", "pillars": ["emotional"], "status": "soon"},
+    {"code": "PD10", "title": "Neurodiversity-Affirming Practices in Early Childhood", "short": "Strengths-based participation and accessible everyday routines.", "category": "inclusion", "pillars": ["communication", "independence"], "status": "soon"},
+    {"code": "PD11", "title": "Trauma-Informed Practices", "short": "Predictability, felt safety and responsive relationships.", "category": "inclusion", "pillars": ["emotional"], "status": "soon"},
+    {"code": "PD12", "title": "Understanding Behaviour and Positive Behaviour Guidance", "short": "Understand the need behind behaviour and teach alternative skills.", "category": "inclusion", "pillars": ["emotional", "social"], "status": "soon"},
+    {"code": "PD13", "title": "Culturally Responsive Practice", "short": "Respecting children’s languages, identities and family knowledge.", "category": "inclusion", "pillars": ["social", "communication"], "status": "soon"},
+    {"code": "PD14", "title": "Inclusive Group Time", "short": "Flexible group experiences where every child can meaningfully take part.", "category": "pedagogy", "pillars": ["social", "communication"], "status": "soon"},
+    {"code": "PD15", "title": "Sociocultural Learning and Scaffolding", "short": "Extending learning through responsive, well-timed interactions.", "category": "pedagogy", "pillars": ["communication", "independence"], "status": "soon"},
+    {"code": "PD16", "title": "Social Learning Theory, Ecological Systems and Social Play", "short": "Connecting modelling, context and peer learning in everyday practice.", "category": "pedagogy", "pillars": ["social", "play"], "status": "soon"},
+    {"code": "PD17", "title": "Sensory Stories in Practice", "short": "Multisensory storytelling that invites every child to participate.", "category": "play", "pillars": ["communication", "play"], "status": "soon"},
+    {"code": "PD18", "title": "Using Loose Parts in Practice", "short": "Open-ended materials that spark exploration and creative thinking.", "category": "play", "pillars": ["play", "independence"], "status": "soon"},
+    {"code": "PD19", "title": "Literacy and Numeracy Through Play", "short": "Embedding meaningful early literacy and mathematical thinking in play.", "category": "play", "pillars": ["play", "communication"], "status": "soon"},
+    {"code": "PD20", "title": "Observation, Responsive Planning and Critical Reflection", "short": "The planning cycle, documentation and Gibbs’ Reflective Cycle in practice.", "category": "practice", "pillars": ["social", "emotional", "communication", "independence", "play"], "status": "soon"}
+  ]
+}
