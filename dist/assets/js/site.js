@@ -217,4 +217,29 @@
     var t = params.get('type'); var el = $('#ty-type');
     if (el && t) el.textContent = t.replace(/-/g, ' ');
   }
+
+  /* ---------- home: the seal assembles from scattered loose parts while scrolling ---------- */
+  var asm = $('[data-assemble]');
+  if (asm) {
+    var parts = $$('.part', asm);
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var draw = function () {
+      ticking = false;
+      var r = asm.getBoundingClientRect(), vh = window.innerHeight;
+      var p = still ? 1 : clamp((vh - r.top) / (vh * 0.92));
+      parts.forEach(function (el) {
+        var t = ease(clamp((p - +el.dataset.d) / 0.55)), k = 1 - t;
+        el.style.transform = 'translate(-50%, -50%) translate(' + (+el.dataset.dx * r.width / 100 * k).toFixed(1) + 'px,' +
+          (+el.dataset.dy * r.height / 100 * k).toFixed(1) + 'px) rotate(' + (+el.dataset.r * k).toFixed(1) + 'deg)';
+      });
+      asm.classList.toggle('done', p >= 0.98);
+    };
+    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    draw();
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+  }
 })();

@@ -86,6 +86,47 @@ def ph(label, note="", cls="landscape", src="", alt=""):
     return (f'<figure class="ph {cls}" data-placeholder="{e(label)}">{img}<figcaption class="ph-label">{ic("photo")}'
             f'<strong>{e(label)}</strong>{e(note)}</figcaption></figure>')
 
+# Rendered loose-parts imagery (see _art/scenes.py). name -> (width, height, smaller widths)
+ART = {
+    "pillar-social": (900, 640, ()), "pillar-emotional": (900, 640, ()), "pillar-communication": (900, 640, ()),
+    "pillar-independence": (900, 640, ()), "pillar-play": (900, 640, ()),
+    "lp-social": (1000, 1150, (600,)), "lp-emotional": (1000, 1150, (600,)), "lp-attachment": (1000, 1150, (600,)),
+    "article-coregulation": (1400, 800, (700,)), "about-path": (1600, 640, (800,)), "consultancy-stages": (1600, 560, (800,)),
+    "philosophy-belonging": (900, 560, ()), "philosophy-being": (900, 560, ()), "philosophy-becoming": (900, 560, ()),
+    "sunrise-bg": (1600, 960, (800,)),
+}
+
+def art_img(name, alt="", sizes="100vw", eager=False, cls=""):
+    w, h, smaller = ART[name]
+    base = f"/assets/img/art/{name}"
+    srcset = ", ".join([f"{base}-{x}.webp {x}w" for x in smaller] + [f"{base}.webp {w}w"]) if smaller else ""
+    ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<img class="{cls}" src="{base}.webp"{ss} width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async">'
+
+def art(name, alt, cls="", sizes="100vw", eager=False, caption=""):
+    """A rendered flat-lay image with the animated dappled-light overlay."""
+    cap = f'<figcaption>{caption}</figcaption>' if caption else ""
+    return f'<figure class="art {cls}">{art_img(name, alt, sizes, eager)}<span class="dapple" aria-hidden="true"></span>{cap}</figure>'
+
+def sunrise_assembly():
+    """Home: the Sunrise Seal assembles from scattered loose parts as the visitor scrolls."""
+    m = json.load(open(os.path.join(ROOT, "assets/img/art/sunrise.json"), encoding="utf-8"))
+    import random
+    r = random.Random(7)
+    parts = sorted(m["parts"], key=lambda p: p["z"])
+    order = {"peb": 0, "lea": 1, "sun": 2}
+    out = []
+    for p in parts:
+        kind = order[os.path.basename(p["src"])[8:11]]
+        sx, sy = r.uniform(8, 92), r.uniform(12, 88)
+        d = (0.0 if kind == 0 else 0.14 if kind == 1 else 0.34) + r.uniform(0, 0.12)
+        out.append(f'<img class="part" src="{p["src"]}" alt="" loading="lazy" decoding="async" style="left:{p["x"]:.2f}%;top:{p["y"]:.2f}%;width:{p["w"]:.2f}%;z-index:{p["z"]}" '
+                   f'data-dx="{sx - p["x"]:.1f}" data-dy="{sy - p["y"]:.1f}" data-r="{r.uniform(-170, 170):.0f}" data-d="{d:.2f}">')
+    return (f'<div class="assemble" data-assemble role="img" aria-label="Loose parts on linen: wooden leaves, a painted wooden sun and a line of river pebbles coming together to form the Sunny Sprouts sunrise seal.">'
+            f'{art_img("sunrise-bg", "", "(max-width: 900px) 100vw, 1200px", cls="assemble-bg")}{"".join(out)}<span class="dapple" aria-hidden="true"></span>'
+            f'<span class="assemble-hint glass" aria-hidden="true">Keep scrolling</span></div>')
+
 def btn(text, href, kind="", icon=True, attrs=""):
     k = f" btn--{kind}" if kind else ""
     return f'<a class="btn{k}" href="{href}" {attrs}>{text}{" " + ic("arrow") if icon else ""}</a>'
@@ -329,9 +370,12 @@ def build_home():
         ("Independence & agency", "Choices, self-help skills and a genuine say in what and how they learn.", "independence"),
         ("Play & interests", "Curiosity, exploration and interests that are noticed, valued and extended.", "play"),
     ]
-    cols = ["var(--forest)", "var(--terra)", "var(--sage)", "var(--sun)", "var(--forest)"]
+    tile_alt = ["A circle of river stones with a gap, and a wool ball joining in", "A small wool ball resting against a large, calm stone on a wood slice",
+                "Wooden rings rippling out from a single wool ball", "Stepping stones growing larger, leading towards a sunflower-yellow ball",
+                "A playful scatter of rings, wool balls, stones and wooden shapes"]
     for i, (t, d, pid) in enumerate(tile_text):
-        pillars_bento += (f'<a class="card glass pillar-tile" href="/professional-development/?pillar={pid}" data-reveal data-reveal-delay="{i % 3}">{leafmark(cols[i])}'
+        pillars_bento += (f'<a class="card glass pillar-tile" href="/professional-development/?pillar={pid}" data-reveal data-reveal-delay="{i % 3}">'
+                          f'<figure class="art tile-art">{art_img("pillar-" + pid, tile_alt[i], "(max-width: 860px) 100vw, 600px")}<span class="dapple" aria-hidden="true"></span></figure>'
                           f'<span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="more">Related workshops {ic("arrow")}</span></a>')
     services = [
         ("book", "", "Professional development workshops", "Focused 60–90 minute sessions on the topics that matter most in early childhood classrooms."),
@@ -362,6 +406,7 @@ def build_home():
     soon_chip = '<span class="chip soon">Coming soon</span>'
     arts = "".join(
         (f'<a class="card glass" href="{h}" data-reveal data-reveal-delay="{i}">' if live else f'<article class="card glass" data-reveal data-reveal-delay="{i}">') +
+        (f'<figure class="art card-art">{art_img("article-coregulation", "", "(max-width: 860px) 100vw, 420px")}</figure>' if live else "") +
         f'<div class="chips" style="margin-bottom:14px"><span class="chip">{c}</span>{"" if live else soon_chip}</div><h3>{t}</h3><p>{d}</p>' +
         (f'<span class="more">Read the article {ic("arrow")}</span></a>' if live else '</article>') for i, (t, d, h, c, live) in enumerate(articles))
 
@@ -404,6 +449,11 @@ def build_home():
     <p class="big-quote">Educators who understand how children develop, communicate and learn through play can change a child’s whole experience of school.</p>
     <p style="margin-top:28px" class="lead">Sunny Sprouts connects contemporary child development knowledge with practical classroom strategies: approaches that respect each child’s individuality and strengthen everyday teaching. We work alongside preschool owners, principals and educators, never above them.</p>
   </div>
+</div></section>
+
+<section class="section hand" aria-labelledby="hand-t" style="padding-top:0"><div class="wrap">
+  <div class="section-head center" data-reveal><span class="eyebrow">Made by hand</span><h2 id="hand-t">Small pieces, carefully placed.</h2><p class="lead" style="margin-inline:auto">That’s how children grow, and how teaching changes too: one small, intentional shift at a time.</p></div>
+  {sunrise_assembly()}
 </div></section>
 
 <section class="section" id="pillars" aria-labelledby="pillars-t" style="padding-top:0"><div class="wrap">
@@ -469,6 +519,12 @@ COMMON_FAQ = [
     ("Is this an accredited qualification?", "No. This is professional development, not a formal qualification. It’s designed to strengthen everyday practice. If you need participation records, let us know and we’ll confirm what we can provide."),
 ]
 
+LP_ART = {
+    "PD01": ("lp-social", "A circle of river stones with three wool balls playing inside, and a gap where a fourth ball is joining in"),
+    "PD02": ("lp-emotional", "A small wool ball resting against a large, calm stone, surrounded by gentle ripples of pebbles"),
+    "PD03": ("lp-attachment", "A wool ball safe inside a wooden ring, with a loop of pebbles heading out to explore and coming back"),
+}
+
 def build_landing(slug):
     c = LP[slug]; w = BY_CODE[c["code"]]
     path = f"/professional-development/{slug}/"
@@ -506,7 +562,7 @@ def build_landing(slug):
   </div>
   <div class="lp-visual" data-hero-end>
     {stamp("lp")}
-    {ph("Workshop photo", c["photo"], "", "", c["photo"])}
+    {art(LP_ART[c["code"]][0], LP_ART[c["code"]][1], "lp-art", "(max-width: 900px) 92vw, 460px", eager=True)}
     <div class="float-card glass"><strong>{e(c["float"][0])}</strong>{e(c["float"][1])}</div>
   </div>
 </div></section>
@@ -647,7 +703,9 @@ def build_about():
     <p>In Australian classrooms, they saw what becomes possible when educators deeply understand child development: calmer rooms, richer play, children who feel they belong. Sunny Sprouts exists to share that practice with educators in India and beyond, adapted with care to local contexts, languages and cultures rather than copied across.</p>
     <p><em>Founder biographies and photographs will be added here once confirmed.</em></p>
   </div>
-</div></section>
+</div>
+<div class="wrap" style="margin-top:clamp(28px,4vw,48px)" data-reveal>{art("about-path", "Two wood slices joined by a winding path of river pebbles", "wide", "(max-width: 1200px) 100vw, 1200px", caption="Two places, one path: practice shared with care, never simply copied across.")}</div>
+</section>
 <section class="section" style="padding-top:0"><div class="wrap grid g2">
   <article class="card glass" data-reveal style="padding:clamp(28px,4vw,44px)"><span class="eyebrow">Our mission</span><p class="big-quote" style="font-size:1.5rem">To empower educators through practical professional learning, and support schools in creating responsive, inclusive and meaningful learning environments.</p></article>
   <article class="card glass" data-reveal data-reveal-delay="1" style="padding:clamp(28px,4vw,44px)"><span class="eyebrow">Our vision</span><p class="big-quote" style="font-size:1.5rem;border-color:var(--sage)">An early childhood education culture that values relationships, play, children’s voices and holistic development.</p></article>
@@ -671,7 +729,8 @@ def build_philosophy():
     bbb = [("Belonging", "Children experience connection, identity, acceptance and meaningful relationships with the people and places around them.", ""),
            ("Being", "Childhood has value today, not only as preparation for school. Children’s voices, interests and experiences matter now.", "sun"),
            ("Becoming", "Children develop capabilities, knowledge and identities through meaningful experiences, and that journey continues throughout life.", "sage")]
-    b = "".join(f'<article class="card glass" data-reveal data-reveal-delay="{i}"><div class="icon-badge {c}">{ic(["users","sun","leaf"][i])}</div><h3>{t}</h3><p>{d}</p></article>' for i, (t, d, c) in enumerate(bbb))
+    bbb_alt = ["Five wool balls gathered close together", "A single smooth stone resting on a wood slice", "Three wooden leaves, each one larger than the last"]
+    b = "".join(f'<article class="card glass pillar-tile" data-reveal data-reveal-delay="{i}"><figure class="art tile-art">{art_img("philosophy-" + t.lower(), bbb_alt[i], "(max-width: 860px) 100vw, 400px")}<span class="dapple" aria-hidden="true"></span></figure><h3>{t}</h3><p>{d}</p></article>' for i, (t, d, c) in enumerate(bbb))
     pp = [("Social", "Friendships and participation."), ("Emotional", "Security, emotional literacy and co-regulation."), ("Communication", "Meaningful expression and understanding."),
           ("Independence", "Choices, confidence and agency."), ("Play", "Curiosity, exploration and extending interests.")]
     pillars = "".join(f'<li class="glass" data-reveal><strong style="font-family:var(--serif);color:var(--forest);font-size:1.15rem">{t}</strong><br>{d}</li>' for t, d in pp)
@@ -745,6 +804,7 @@ def build_consultancy():
 </div></section>
 <section class="section" style="padding-top:0" aria-labelledby="pr-t"><div class="wrap">
   <div class="section-head center" data-reveal><span class="eyebrow"><span class="num">02</span> Our process</span><h2 id="pr-t">Five stages, one partnership.</h2></div>
+  <div data-reveal style="margin-bottom:clamp(20px,3vw,36px)">{art("consultancy-stages", "Five wood slices in a row, each holding a little more than the last: a pebble, two pebbles, a ring, a ring with a ball, and finally a wooden sun", "wide stages-art", "(max-width: 1200px) 100vw, 1200px")}</div>
   <ol class="path" style="list-style:none;padding:0;margin:0">{path}</ol>
 </div></section>
 <section class="section" id="packages" style="padding-top:0" aria-labelledby="pk-t"><div class="wrap">
@@ -771,7 +831,7 @@ def build_resources():
                 ("How loose parts transform children’s play", "Play"), ("From observation to meaningful curriculum planning", "Curriculum")]
     cats = ["Child development", "Emotional wellbeing", "Inclusion", "Play", "Child safety", "Curriculum", "Reflection", "Leadership"]
     cards = (f'<a class="card glass" href="{ARTICLE_PATH}" data-reveal style="grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">'
-             f'{ph("Article image", "Educator and child sharing a calm moment", "landscape")}'
+             f'{art("article-coregulation", "A small terracotta stone nestled beside a larger grey stone on a wood slice", "landscape", "(max-width: 860px) 100vw, 560px")}'
              f'<div><div class="chips" style="margin-bottom:14px"><span class="chip">Emotional wellbeing</span><span class="chip sun">New</span></div><h2 style="font-size:1.9rem">Emotional regulation begins with co-regulation</h2>'
              f'<p>Young children can’t calm down on command, but they can borrow calm from us. What co-regulation is, why it matters and four everyday ways to offer it.</p><span class="more">Read the article {ic("arrow")}</span></div></a>')
     cards += "".join(f'<article class="card glass" data-reveal data-reveal-delay="{i % 3}"><div class="chips" style="margin-bottom:14px"><span class="chip">{c}</span><span class="chip soon">Coming soon</span></div><h3>{t}</h3></article>' for i, (t, c) in enumerate(upcoming))
@@ -798,6 +858,7 @@ def build_article():
   <h1 style="max-width:18ch">Emotional regulation begins with co-regulation</h1>
   <div class="byline"><span>By the Sunny Sprouts team</span><span>·</span><time datetime="{TODAY}">Updated {datetime.date.today().strftime("%-d %B %Y")}</time><span>·</span><span>6 min read</span></div>
 </div></section>
+<div class="wrap" style="margin-bottom:clamp(28px,4vw,48px)">{art("article-coregulation", "A small terracotta stone nestled beside a larger grey stone on a wood slice: borrowing calm", "wide", "(max-width: 1200px) 100vw, 1200px", eager=True)}</div>
 <section style="padding-bottom:60px"><div class="wrap article-layout">
   <article class="prose">
     <p class="lead">Every educator has asked a child to “calm down” and watched it make no difference at all. That isn’t defiance. For most children aged 3–6, the ability to calm themselves is still being built, and it’s built with the help of a calm adult.</p>

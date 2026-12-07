@@ -522,3 +522,52 @@ body.ad-mode .nav a:not(.btn), body.ad-mode .menu-btn, body.ad-mode .footer-cols
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 @media print { .site-header, .chat-launch, .chat, .consent-banner, .sticky-cta { display: none !important; } }
+
+/* ---------- rendered loose-parts imagery + dappled light ---------- */
+.art { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); background: #ebe5d8; isolation: isolate;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -24px rgba(35,72,61,.35); }
+.art > img { display: block; width: 100%; height: auto; }
+.art figcaption { position: absolute; left: 16px; bottom: 16px; z-index: 3; max-width: min(46ch, 80%); padding: 10px 14px; font-size: .9rem; color: var(--forest);
+  background: rgba(248,245,236,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 12px; border: 1px solid rgba(255,255,255,.6); }
+.dapple { position: absolute; inset: -18%; z-index: 2; pointer-events: none; background: url(/assets/img/art/dapple.webp) center / cover no-repeat;
+  mix-blend-mode: multiply; opacity: .34; animation: dapple 17s ease-in-out infinite alternate; will-change: transform; }
+.dapple::after { content: ""; position: absolute; inset: 0; background: inherit; opacity: .55; transform: scale(1.35) rotate(28deg); animation: dapple 11s ease-in-out infinite alternate-reverse; }
+@keyframes dapple {
+  0%   { transform: translate3d(-3%, -2%, 0) rotate(-2.5deg) scale(1); }
+  50%  { transform: translate3d(1.5%, 1%, 0) rotate(1deg) scale(1.04); }
+  100% { transform: translate3d(3.5%, 2.5%, 0) rotate(3deg) scale(1.02); }
+}
+.hero { overflow: hidden; }
+.hero::before { content: ""; position: absolute; top: -10%; right: -8%; width: 62%; height: 115%; pointer-events: none; z-index: 0;
+  background: url(/assets/img/art/dapple.webp) center / cover no-repeat; mix-blend-mode: multiply; opacity: .07; animation: dapple 22s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent); }
+.hero > .wrap { position: relative; z-index: 1; }
+
+/* landing hero */
+.lp-visual .art { aspect-ratio: 1000 / 1150; border-radius: var(--r-lg); }
+.lp-visual .art > img { height: 100%; object-fit: cover; }
+
+/* tiles + cards with art */
+.pillar-tile .tile-art { margin: -30px -30px 22px; border-radius: 0; box-shadow: none; aspect-ratio: 16 / 9.5; }
+.pillar-tile .tile-art > img { height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pillar-tile:hover .tile-art > img { transform: scale(1.045); }
+.pillar-tile .n { margin-bottom: 4px; }
+.card-art { margin: -28px -28px 18px; border-radius: 0; box-shadow: none; aspect-ratio: 16 / 9; }
+.card-art > img { height: 100%; object-fit: cover; }
+.art.landscape > img { height: 100%; object-fit: cover; }
+.art.wide { border-radius: var(--r-lg); }
+@media (max-width: 700px) { .art.wide > img { aspect-ratio: 4 / 3; object-fit: cover; } .art figcaption { position: static; max-width: none; border-radius: 0; background: rgba(248,245,236,.9); } }
+
+/* home: the seal assembles from loose parts */
+.assemble { position: relative; border-radius: var(--r-lg); overflow: hidden; background: #ebe5d8; aspect-ratio: 1600 / 960; isolation: isolate;
+  box-shadow: 0 30px 60px -36px rgba(35,72,61,.45); }
+.assemble .assemble-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.assemble .part { position: absolute; height: auto; transform: translate(-50%, -50%); will-change: transform; }
+.assemble-hint { position: absolute; right: 16px; bottom: 16px; z-index: 6; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--forest); padding: 8px 14px; border-radius: 999px; transition: opacity .5s; }
+.assemble.done .assemble-hint { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dapple, .dapple::after, .hero::before { animation: none; }
+  .assemble-hint { display: none; }
+}

@@ -1,0 +1,139 @@
+{
+ "w": 1600,
+ "h": 960,
+ "parts": [
+  {
+   "src": "/assets/img/art/sunrise-leaf1.webp",
+   "x": 38.55165718509709,
+   "y": 66.71701321701929,
+   "w": 38.5,
+   "z": 2
+  },
+  {
+   "src": "/assets/img/art/sunrise-leaf2.webp",
+   "x": 42.92453502552935,
+   "y": 56.68576321701928,
+   "w": 38.5,
+   "z": 2
+  },
+  {
+   "src": "/assets/img/art/sunrise-leaf3.webp",
+   "x": 50.0,
+   "y": 52.85416666666667,
+   "w": 38.5,
+   "z": 2
+  },
+  {
+   "src": "/assets/img/art/sunrise-leaf4.webp",
+   "x": 57.07546497447065,
+   "y": 56.68576321701928,
+   "w": 38.5,
+   "z": 2
+  },
+  {
+   "src": "/assets/img/art/sunrise-leaf5.webp",
+   "x": 61.448342814902915,
+   "y": 66.71701321701929,
+   "w": 38.5,
+   "z": 2
+  },
+  {
+   "src": "/assets/img/art/sunrise-sun.webp",
+   "x": 50.0,
+   "y": 60.88541666666667,
+   "w": 46.8125,
+   "z": 3
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb1.webp",
+   "x": 20.625,
+   "y": 77.07611733708575,
+   "w": 7.062499999999999,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb2.webp",
+   "x": 25.520833333333332,
+   "y": 77.33182418553747,
+   "w": 8.8125,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb3.webp",
+   "x": 30.416666666666664,
+   "y": 76.92216217995325,
+   "w": 8.125,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb4.webp",
+   "x": 35.3125,
+   "y": 76.83909625639015,
+   "w": 8.1875,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb5.webp",
+   "x": 40.20833333333333,
+   "y": 77.07621590347622,
+   "w": 8.1875,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb6.webp",
+   "x": 45.104166666666664,
+   "y": 77.25980919903093,
+   "w": 7.6875,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb7.webp",
+   "x": 50.0,
+   "y": 77.28759692012349,
+   "w": 7.75,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb8.webp",
+   "x": 54.895833333333336,
+   "y": 77.06995541888855,
+   "w": 8.9375,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb9.webp",
+   "x": 59.791666666666664,
+   "y": 77.16148523748488,
+   "w": 8.375,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb10.webp",
+   "x": 64.6875,
+   "y": 77.16988562501848,
+   "w": 7.4375,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb11.webp",
+   "x": 69.58333333333333,
+   "y": 77.15890554633827,
+   "w": 8.1875,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb12.webp",
+   "x": 74.47916666666666,
+   "y": 76.91458951745052,
+   "w": 7.9375,
+   "z": 1
+  },
+  {
+   "src": "/assets/img/art/sunrise-peb13.webp",
+   "x": 79.375,
+   "y": 76.88213964890403,
+   "w": 8.125,
+   "z": 1
+  }
+ ]
+}
