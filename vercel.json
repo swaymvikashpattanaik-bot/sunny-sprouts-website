@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'No install needed'",
+  "buildCommand": "echo 'Site is prebuilt in dist/ (run python3 build.py locally)'",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/philosophy", "destination": "/our-philosophy/", "permanent": true },
+    { "source": "/workshops", "destination": "/professional-development/", "permanent": true }
+  ]
+}
